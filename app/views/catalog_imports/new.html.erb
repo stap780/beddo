@@ -1,0 +1,34 @@
+<% content_for :title, "Новый импорт каталога" %>
+<%= page_header "Новый импорт каталога" %>
+
+<div class="bg-white rounded-xl border p-6 max-w-2xl">
+  <%= form_with model: @catalog_import, class: "space-y-6", data: { controller: "catalog-import", action: "change->catalog-import#toggle" } do |form| %>
+    <%= render "shared/errors", object: @catalog_import %>
+
+    <div class="space-y-2">
+      <%= form.label :source, "Маркетплейс", class: "block text-sm font-semibold text-gray-800" %>
+      <%= form.select :source, [["Ozon", "ozon"], ["Wildberries", "wb"]], {}, class: "block w-full px-4 py-3 border-2 border-gray-200 rounded-lg" %>
+    </div>
+
+    <div data-catalog-import-target="ozonField" class="space-y-2">
+      <%= form.label :ozon_id, "Аккаунт Ozon", class: "block text-sm font-semibold text-gray-800" %>
+      <%= form.collection_select :ozon_id, Ozon.order(:name), :id, :name, { include_blank: "Выберите аккаунт" }, class: "block w-full px-4 py-3 border-2 border-gray-200 rounded-lg" %>
+    </div>
+
+    <div data-catalog-import-target="wbField" class="space-y-2 hidden">
+      <%= form.label :wb_id, "Аккаунт WB", class: "block text-sm font-semibold text-gray-800" %>
+      <%= form.collection_select :wb_id, Wb.order(:name), :id, :name, { include_blank: "Выберите аккаунт" }, class: "block w-full px-4 py-3 border-2 border-gray-200 rounded-lg" %>
+    </div>
+
+    <div class="space-y-2">
+      <%= form.label :file, "Excel-файл", class: "block text-sm font-semibold text-gray-800" %>
+      <%= form.file_field :file, accept: ".xlsx,.xls", class: "block w-full text-sm" %>
+      <p class="text-xs text-gray-500">Ozon: лист «Шаблон». WB: лист «Товары».</p>
+    </div>
+
+    <div class="flex gap-3 pt-4 border-t">
+      <%= link_to "Отмена", catalog_imports_path, class: "px-4 py-2 rounded-lg border text-gray-600 hover:bg-gray-50" %>
+      <%= form.submit "Загрузить и импортировать", class: "px-4 py-2 rounded-lg bg-violet-600 text-white hover:bg-violet-700 cursor-pointer" %>
+    </div>
+  <% end %>
+</div>

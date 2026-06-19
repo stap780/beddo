@@ -1,0 +1,6 @@
+<%= form_with model: [@export, @export_column], class: "space-y-4 max-w-lg" do |form| %>
+  <div><%= form.label :header_title, "Колонка шаблона" %><%= form.text_field :header_title, class: "w-full border rounded-lg px-3 py-2" %></div>
+  <div><%= form.label :field_key, "Поле данных" %><%= form.text_field :field_key, class: "w-full border rounded-lg px-3 py-2" %></div>
+  <div><%= form.label :sheet_name, "Лист" %><%= form.text_field :sheet_name, class: "w-full border rounded-lg px-3 py-2" %></div>
+  <%= form.submit class: "px-4 py-2 rounded-lg bg-violet-600 text-white cursor-pointer" %>
+<% end %>

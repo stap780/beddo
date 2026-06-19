@@ -1,0 +1,47 @@
+<% content_for :title, "Dashboard" %>
+<%= page_header "Dashboard" do %>
+  <%= button_to "Сформировать заявку", production_orders_path, method: :post, class: "inline-flex items-center px-4 py-2 rounded-lg bg-violet-600 text-white hover:bg-violet-700" %>
+<% end %>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+  <%= stat_card "Товары", @products_count, products_path %>
+  <%= stat_card "Варианты", @variants_count, products_path %>
+  <%= stat_card "Новые заказы", @new_orders_count, orders_path %>
+  <%= stat_card "Заявки", @production_orders_count, production_orders_path %>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+  <section class="bg-white rounded-xl border border-gray-200 p-4">
+    <h2 class="font-semibold mb-3">Последние заказы</h2>
+    <table class="w-full text-sm">
+      <thead><tr class="text-left text-gray-500"><th>ID</th><th>Источник</th><th>Статус</th><th></th></tr></thead>
+      <tbody>
+        <% @recent_orders.each do |order| %>
+          <tr class="border-t">
+            <td class="py-2"><%= order.external_id %></td>
+            <td><%= order.source %></td>
+            <td><%= order.status %></td>
+            <td><%= link_to "Открыть", order %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="bg-white rounded-xl border border-gray-200 p-4">
+    <h2 class="font-semibold mb-3">Последние заявки</h2>
+    <table class="w-full text-sm">
+      <thead><tr class="text-left text-gray-500"><th>ID</th><th>Статус</th><th>Дата</th><th></th></tr></thead>
+      <tbody>
+        <% @recent_production_orders.each do |po| %>
+          <tr class="border-t">
+            <td class="py-2">#<%= po.id %></td>
+            <td><%= po.status %></td>
+            <td><%= l(po.created_at, format: :short) %></td>
+            <td><%= link_to "Открыть", po %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+</div>

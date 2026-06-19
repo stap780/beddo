@@ -1,0 +1,28 @@
+<div class="flex items-center mb-4 gap-4">
+  <%= link_to_back properties_path %>
+  <div class="text-2xl font-semibold">
+    <%= @property.title %>
+    <small class="text-sm text-gray-500"><%= @characteristics.count %></small>
+  </div>
+  <div class="ml-auto flex items-center space-x-2">
+    <%= search_form_for @search, url: property_path(@property), method: :get, html: { class: "flex items-center space-x-2" } do |form| %>
+      <%= form.search_field :title_cont, placeholder: "Название", class: "px-2 py-1 border rounded", style: "width: 350px;" %>
+      <%= form.submit "Поиск", class: "px-3 py-1 bg-gray-200 rounded hover:bg-gray-300" %>
+      <%= link_to property_path(@property), class: "px-3 py-1 bg-gray-100 rounded hover:bg-gray-200 flex items-center" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      <% end %>
+    <% end %>
+    <%= link_to "Добавить", new_property_characteristic_path(@property),
+        data: { turbo_frame: :offcanvas },
+        class: "p-2 rounded-md bg-blue-300 hover:bg-blue-400" %>
+  </div>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6 mb-4">
+  <%= turbo_frame_tag "property_characteristics" do %>
+    <%= render @characteristics, property: @property %>
+  <% end %>
+  <%= render "shared/paginate", f: @characteristics %>
+</div>

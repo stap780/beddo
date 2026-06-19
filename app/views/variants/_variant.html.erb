@@ -1,0 +1,45 @@
+<%= turbo_frame_tag dom_id(product, dom_id(variant)), class: "grid gap-2 py-2 border-t hover:bg-gray-50 text-sm items-center", style: "grid-template-columns: 50px 50px minmax(100px, 1fr) 80px 80px 160px;" do %>
+  <div class="text-gray-500"><%= variant.id %></div>
+  <div>
+    <% thumb_url = variant_thumbnail_url(variant) %>
+    <% if thumb_url %>
+      <%= link_to images_product_variant_path(product, variant),
+          data: { turbo_frame: :offcanvas, turbo_prefetch: false },
+          class: "block w-10 h-10 rounded border border-gray-200 overflow-hidden bg-gray-50" do %>
+        <%= image_tag thumb_url, alt: "", class: "w-full h-full object-cover", loading: "lazy" %>
+      <% end %>
+    <% else %>
+      <%= link_to_variant_images images_product_variant_path(product, variant),
+          data: { turbo_frame: :offcanvas, turbo_prefetch: false } %>
+    <% end %>
+  </div>
+  <div class="min-w-0">
+    <div><%= variant.sku.presence || "—" %></div>
+    <% if variant.bindings.any? %>
+      <div class="mt-1 flex flex-wrap gap-1">
+        <% variant.bindings.each do |varbind| %>
+          <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-medium bg-violet-100 text-violet-800"><%= marketplace_account_label(varbind) %></span>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="mt-0.5 text-[10px] text-amber-600">без привязки</div>
+    <% end %>
+  </div>
+  <div><%= variant.price %></div>
+  <div><%= variant.old_price %></div>
+  <div class="flex flex-col gap-1">
+    <div class="flex justify-end gap-1">
+      <%= link_to_varbind product_variant_path(product, variant),
+          data: { turbo_frame: :offcanvas, turbo_prefetch: false } %>
+      <%= link_to_variant_images images_product_variant_path(product, variant),
+          data: { turbo_frame: :offcanvas, turbo_prefetch: false } %>
+      <%= link_to_variant_features features_product_variant_path(product, variant),
+          data: { turbo_frame: :offcanvas, turbo_prefetch: false } %>
+    </div>
+    <div class="flex justify-end gap-1">
+      <%= link_to_edit edit_product_variant_path(product, variant), data: { turbo_frame: :offcanvas, turbo_prefetch: false } %>
+      <%= link_to_variant_copy copy_product_variant_path(product, variant) %>
+      <%= link_to_delete product_variant_path(product, variant), data: { turbo_method: :delete, turbo_confirm: "Удалить вариант?" } %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,62 @@
+<% content_for :title, "Импорт ##{@catalog_import.id}" %>
+<%= page_header "Импорт каталога ##{@catalog_import.id}" do %>
+  <%= link_to "К списку", catalog_imports_path, class: "px-3 py-2 rounded-lg border" %>
+  <% if @catalog_import.queued_count.positive? %>
+    <%= link_to "На проверку (#{@catalog_import.queued_count})", catalog_import_reviews_path, class: "px-3 py-2 rounded-lg bg-amber-100 text-amber-900" %>
+  <% end %>
+<% end %>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+  <div class="bg-white rounded-xl border p-4 space-y-2 text-sm">
+    <div><span class="text-gray-500">Источник:</span> <%= @catalog_import.source.upcase %></div>
+    <div><span class="text-gray-500">Аккаунт:</span> <%= @catalog_import.account_label %></div>
+    <div><span class="text-gray-500">Файл:</span> <%= @catalog_import.filename.presence || @catalog_import.file&.filename %></div>
+    <div><span class="text-gray-500">Загрузил:</span> <%= @catalog_import.user&.email_address || "—" %></div>
+    <div><span class="text-gray-500">Дата:</span> <%= l(@catalog_import.created_at, format: :long) %></div>
+  </div>
+
+  <div class="bg-white rounded-xl border p-4">
+    <h2 class="font-semibold mb-3">Результат</h2>
+    <dl class="grid grid-cols-3 gap-4 text-center text-sm">
+      <div>
+        <dt class="text-gray-500">Создано</dt>
+        <dd class="text-2xl font-semibold text-green-700"><%= @catalog_import.created_count %></dd>
+      </div>
+      <div>
+        <dt class="text-gray-500">Обновлено</dt>
+        <dd class="text-2xl font-semibold text-violet-700"><%= @catalog_import.updated_count %></dd>
+      </div>
+      <div>
+        <dt class="text-gray-500">На проверку</dt>
+        <dd class="text-2xl font-semibold text-amber-700"><%= @catalog_import.queued_count %></dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<% reviews = @catalog_import.catalog_import_reviews.order(created_at: :desc).limit(50) %>
+<% if reviews.any? %>
+  <section class="bg-white rounded-xl border overflow-hidden">
+    <div class="px-4 py-3 border-b font-semibold">Позиции без сопоставления</div>
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-4 py-3 text-left">Артикул</th>
+          <th>ID на MP</th>
+          <th>Название</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% reviews.each do |review| %>
+          <tr class="border-t">
+            <td class="px-4 py-3"><%= review.seller_sku %></td>
+            <td><%= review.external_key %></td>
+            <td class="max-w-md truncate"><%= review.title %></td>
+            <td><%= link_to "Разобрать", catalog_import_reviews_path, class: "text-violet-700 hover:underline" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+<% end %>

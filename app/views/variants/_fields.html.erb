@@ -1,0 +1,42 @@
+<div class="grid grid-cols-2 gap-4">
+  <div>
+    <%= form.label :sku, "SKU", class: "block text-sm font-medium mb-1" %>
+    <%= form.text_field :sku, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div class="col-span-2">
+    <%= form.label :title, "Название варианта", class: "block text-sm font-medium mb-1" %>
+    <%= form.text_field :title, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :price, "Цена", class: "block text-sm font-medium mb-1" %>
+    <%= form.number_field :price, step: 0.01, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :old_price, "Старая цена", class: "block text-sm font-medium mb-1" %>
+    <%= form.number_field :old_price, step: 0.01, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :vat, "НДС", class: "block text-sm font-medium mb-1" %>
+    <%= form.number_field :vat, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :barcode, "Штрихкод", class: "block text-sm font-medium mb-1" %>
+    <%= form.text_field :barcode, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :weight, "Вес, г", class: "block text-sm font-medium mb-1" %>
+    <%= form.number_field :weight, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :package_width, "Ширина упаковки, мм", class: "block text-sm font-medium mb-1" %>
+    <%= form.number_field :package_width, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :package_height, "Высота упаковки, мм", class: "block text-sm font-medium mb-1" %>
+    <%= form.number_field :package_height, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :package_length, "Длина упаковки, мм", class: "block text-sm font-medium mb-1" %>
+    <%= form.number_field :package_length, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+  </div>
+</div>

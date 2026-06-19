@@ -1,0 +1,23 @@
+<aside class="w-56 min-w-[200px] bg-gradient-to-b from-violet-600 to-purple-700 text-white flex flex-col">
+  <div class="px-6 py-4 font-semibold text-lg">Beddo</div>
+  <nav class="flex-1 px-3 space-y-1 text-sm">
+    <%= nav_link "Dashboard", dashboard_path %>
+    <%= nav_link "Товары", products_path %>
+    <%= nav_link "Импорт каталога", catalog_imports_path %>
+    <% pending_reviews = CatalogImportReview.count %>
+    <%= nav_link pending_reviews.positive? ? "На проверку (#{pending_reviews})" : "На проверку", catalog_import_reviews_path %>
+    <%= nav_link "Параметры", properties_path %>
+    <%= nav_link "Заказы", orders_path %>
+    <%= nav_link "Заявки на производство", production_orders_path %>
+    <%# nav_link "Экспорты", exports_path %>
+    <%= nav_link "Ozon", ozons_path %>
+    <%= nav_link "WB", wbs_path %>
+    <%= nav_link "MVideo", mvideos_path %>
+    <%= nav_link "Письма", email_deliveries_path %>
+    <%= nav_link "Jobs", "/jobs" %>
+  </nav>
+  <div class="px-4 py-4 border-t border-violet-500/40 text-xs">
+    <div class="truncate"><%= Current.user.email_address %></div>
+    <%= button_to "Выйти", session_path, method: :delete, class: "mt-2 text-violet-100 hover:text-white" %>
+  </div>
+</aside>

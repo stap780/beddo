@@ -1,0 +1,43 @@
+<div id="<%= dom_id(variant, dom_id(image)) %>"
+     data-image-id="<%= image.id %>"
+     draggable="true"
+     data-action="dragstart->sortable#dragStart dragover->sortable#dragOver dragend->sortable#dragEnd"
+     class="flex flex-col border rounded-md shadow-sm bg-white w-32 overflow-hidden cursor-move <%= image.main? ? 'border-green-400' : 'border-gray-200' %>">
+  <div class="flex items-center justify-between px-2 pt-2">
+    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 9h14M5 15h14" />
+    </svg>
+    <span class="bg-violet-100 text-violet-800 text-xs font-semibold px-2 py-0.5 rounded" data-sortable-target="position">
+      <%= image.position %>
+    </span>
+  </div>
+
+  <div class="w-full aspect-square bg-gray-50 flex items-center justify-center overflow-hidden px-2">
+    <% if image.file.attached? %>
+      <%= image_tag image.file.variant(:thumb), alt: "", class: "w-full h-full object-contain", loading: "lazy", draggable: "false" %>
+    <% elsif image.url.present? %>
+      <%= image_tag image.url, alt: "", class: "w-full h-full object-contain", loading: "lazy", draggable: "false" %>
+    <% end %>
+  </div>
+
+  <div class="p-2 space-y-1 text-xs">
+    <div class="<%= image.main? ? 'text-green-700 font-medium' : 'text-gray-500' %>">
+      <%= image.main? ? "Главное" : "Доп." %>
+    </div>
+    <div class="flex gap-1">
+      <% unless image.main? %>
+        <%= button_to "★",
+            make_main_product_variant_image_path(product, variant, image),
+            method: :patch,
+            class: "px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 hover:bg-yellow-200",
+            title: "Сделать главным" %>
+      <% end %>
+      <%= button_to "✕",
+          product_variant_image_path(product, variant, image),
+          method: :delete,
+          class: "px-2 py-0.5 rounded bg-red-100 text-red-700 hover:bg-red-200",
+          data: { turbo_confirm: "Удалить изображение?" },
+          title: "Удалить" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<%= page_header "Сопоставление колонок: #{@export.name}" do %>
+  <%= button_to "Запустить заполнение", run_export_path(@export), method: :post, class: "px-4 py-2 rounded-lg bg-violet-600 text-white" %>
+<% end %>
+
+<div class="rounded-xl border border-gray-200 bg-white p-4 mb-6">
+  <div class="text-sm text-gray-500">Шаблон</div>
+  <div class="font-semibold"><%= @export.template_file.attached? ? @export.template_file.filename : "Нет файла" %></div>
+</div>
+
+<% if @export.export_columns.any? %>
+  <%= form_with model: @export, class: "space-y-4" do |form| %>
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div class="grid grid-cols-[220px_1fr_260px] gap-4 px-4 py-3 bg-gray-50 text-sm font-medium text-gray-600">
+        <div>Лист</div>
+        <div>Колонка шаблона</div>
+        <div>Источник данных</div>
+      </div>
+
+      <%= form.fields_for :export_columns do |column_form| %>
+        <div class="grid grid-cols-[220px_1fr_260px] gap-4 px-4 py-3 border-t items-center text-sm">
+          <div class="text-gray-500"><%= column_form.object.sheet_name %></div>
+          <div>
+            <%= column_form.object.header_title %>
+            <%= column_form.hidden_field :header_title %>
+            <%= column_form.hidden_field :sheet_name %>
+          </div>
+          <div>
+            <%= column_form.select :field_key,
+                export_field_options,
+                { include_blank: "Не заполнять" },
+                class: "w-full border rounded-lg px-3 py-2" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="flex justify-end">
+      <%= form.submit "Save mapping", class: "px-4 py-2 rounded-lg bg-violet-600 text-white cursor-pointer" %>
+    </div>
+  <% end %>
+<% else %>
+  <div class="rounded-xl border border-gray-200 bg-white p-6 text-sm text-gray-600">
+    В шаблоне не найдены колонки для сопоставления.
+  </div>
+<% end %>

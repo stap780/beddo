@@ -1,0 +1,30 @@
+<%= form_with model: export, class: "space-y-4 max-w-2xl" do |form| %>
+  <% if export.errors.any? %>
+    <div class="rounded-lg bg-red-50 border border-red-200 p-4 text-red-800">
+      <%= export.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div class="rounded-xl border border-violet-100 bg-violet-50 p-4 text-sm text-violet-900">
+    <div class="font-semibold mb-1">Шаг 1. Загрузите официальный Excel-шаблон маркетплейса</div>
+  </div>
+
+  <div>
+    <%= form.label :name, "Название экспорта", class: "block text-sm font-medium mb-1" %>
+    <%= form.text_field :name, class: "w-full border rounded-lg px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= form.label :marketplace, "Маркетплейс", class: "block text-sm font-medium mb-1" %>
+    <%= form.select :marketplace, Export::MARKETPLACES.map { |code| [code.upcase, code] }, { include_blank: true }, class: "w-full border rounded-lg px-3 py-2" %>
+  </div>
+
+  <%= form.hidden_field :format, value: "xlsx" %>
+
+  <div>
+    <%= form.label :template_file, "Excel-шаблон", class: "block text-sm font-medium mb-1" %>
+    <%= form.file_field :template_file, class: "w-full border rounded-lg px-3 py-2" %>
+  </div>
+
+  <%= form.submit local_assigns.fetch(:submit_label, "Сохранить"), class: "px-4 py-2 rounded-lg bg-violet-600 text-white cursor-pointer" %>
+<% end %>

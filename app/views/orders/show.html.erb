@@ -1,0 +1,58 @@
+<% content_for :title, "Заказ #{@order.external_id}" %>
+<%= page_header "Заказ #{@order.external_id}" do %>
+  <%= link_to "К списку", orders_path, class: "px-3 py-2 rounded-lg border" %>
+<% end %>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+  <div class="bg-white rounded-xl border p-4 space-y-2 text-sm">
+    <div><span class="text-gray-500">Источник:</span> <%= @order.source.upcase %></div>
+    <div><span class="text-gray-500">Аккаунт:</span> <%= order_source_label(@order) %></div>
+    <div><span class="text-gray-500">Номер:</span> <%= @order.number.presence || "—" %></div>
+    <div><span class="text-gray-500">Статус:</span> <%= @order.status %></div>
+    <div><span class="text-gray-500">Синхронизирован:</span> <%= @order.synced_at ? l(@order.synced_at, format: :short) : "—" %></div>
+  </div>
+</div>
+
+<% unmatched = @order.order_items.count { |item| item.variant.nil? } %>
+<% if unmatched.positive? %>
+  <div class="mb-4 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-amber-900 text-sm">
+    <%= unmatched %> <%= unmatched == 1 ? "позиция не сопоставлена" : "позиций не сопоставлено" %> с каталогом.
+    <%= link_to "На проверку", catalog_import_reviews_path, class: "underline font-medium" %>
+  </div>
+<% end %>
+
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-4 py-3 text-left">SKU / ID</th>
+        <th>Название</th>
+        <th>Товар</th>
+        <th>Кол-во</th>
+        <th>Цена</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @order.order_items.each do |item| %>
+        <tr class="border-t <%= item.variant.nil? ? 'bg-amber-50/50' : '' %>">
+          <td class="px-4 py-3">
+            <div><%= item.sku %></div>
+            <% if item.external_sku.present? && item.external_sku != item.sku %>
+              <div class="text-xs text-gray-500">MP: <%= item.external_sku %></div>
+            <% end %>
+          </td>
+          <td><%= item.title %></td>
+          <td>
+            <% if item.variant&.product %>
+              <%= link_to item.variant.product.title, edit_product_path(item.variant.product), class: "text-violet-700 hover:underline" %>
+            <% else %>
+              <span class="text-amber-700">Не сопоставлено</span>
+            <% end %>
+          </td>
+          <td><%= item.quantity %></td>
+          <td><%= item.price %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

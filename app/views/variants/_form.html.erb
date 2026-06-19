@@ -1,0 +1,14 @@
+<%= form_with model: [@product, @variant], class: "space-y-4" do |form| %>
+  <% if @variant.errors.any? %>
+    <div class="rounded-lg bg-red-50 border border-red-200 p-3 text-red-800 text-sm">
+      <%= @variant.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <%= render "variants/fields", form: form %>
+
+  <div class="flex justify-end gap-3 pt-2">
+    <%= form.submit "Сохранить", class: "px-4 py-2 rounded-lg bg-violet-600 text-white hover:bg-violet-700 cursor-pointer" %>
+    <%= link_to "Отмена", edit_product_path(@product), class: "px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300", data: { turbo_frame: "_top" } %>
+  </div>
+<% end %>

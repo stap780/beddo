@@ -1,0 +1,46 @@
+<% content_for :title, "Товары" %>
+
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+  <div>
+    <h1 class="text-xl font-semibold text-gray-900">Товары</h1>
+    <span class="text-xs text-gray-500"><%= @products.total_entries %> шт.</span>
+  </div>
+
+  <%= search_form_for @q, url: products_path, method: :get, html: { class: "flex flex-wrap items-center gap-2" } do |f| %>
+    <%= f.search_field :title_or_variants_sku_cont,
+        value: params.dig(:q, :title_or_variants_sku_cont),
+        placeholder: "Название или SKU",
+        class: "h-8 px-2 py-1 border border-gray-300 rounded-md text-sm w-56" %>
+    <%= f.select :catalog_account,
+        options_for_select(catalog_filter_options, params.dig(:q, :catalog_account)),
+        {},
+        class: "h-8 px-2 py-1 border border-gray-300 rounded-md text-sm" %>
+    <%= f.submit "Найти", class: "h-8 px-3 py-1 bg-gray-200 rounded-md hover:bg-gray-300 text-sm cursor-pointer" %>
+    <% if params[:q].present? %>
+      <%= link_to "Сброс", products_path, class: "h-8 px-3 py-1 bg-gray-100 rounded-md hover:bg-gray-200 text-sm flex items-center" %>
+    <% end %>
+  <% end %>
+
+  <%= link_to "Добавить", new_product_path, data: { turbo: false },
+      class: "inline-flex items-center px-3 py-1.5 bg-violet-600 text-white rounded-md hover:bg-violet-700 text-sm" %>
+</div>
+
+<div class="bg-white rounded-lg shadow divide-y">
+  <div class="grid grid-cols-[64px_56px_72px_1fr_72px_80px] gap-1 px-2 py-1.5 text-xs font-medium text-gray-600 border-b bg-gray-50">
+    <div>ID</div>
+    <div></div>
+    <div>Статус</div>
+    <div>Название</div>
+    <div class="text-center">Вар.</div>
+    <div></div>
+  </div>
+
+  <%= turbo_frame_tag "products" do %>
+    <% if @products.any? %>
+      <%= render @products %>
+      <%= render "shared/paginate", f: @products %>
+    <% else %>
+      <div class="px-4 py-8 text-center text-sm text-gray-500">Нет товаров.</div>
+    <% end %>
+  <% end %>
+</div>

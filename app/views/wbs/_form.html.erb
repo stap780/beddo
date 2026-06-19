@@ -1,0 +1,19 @@
+<%= form_with model: wb, class: "space-y-6" do |form| %>
+  <%= render "shared/errors", object: wb %>
+
+  <div class="grid grid-cols-1 gap-6">
+    <div class="space-y-2">
+      <%= form.label :name, "Название", class: "block text-sm font-semibold text-gray-800" %>
+      <%= form.text_field :name, class: "block w-full px-4 py-3 border-2 border-gray-200 rounded-lg shadow-sm focus:ring-2 focus:ring-violet-500 focus:border-violet-500" %>
+    </div>
+    <div class="space-y-2">
+      <%= form.label :token, "Token", class: "block text-sm font-semibold text-gray-800" %>
+      <%= form.text_field :token, class: "block w-full px-4 py-3 border-2 border-gray-200 rounded-lg shadow-sm focus:ring-2 focus:ring-violet-500 focus:border-violet-500" %>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+    <button type="button" data-action="click->offcanvas#close" class="inline-flex items-center px-4 py-2 border border-gray-300 font-semibold rounded-lg text-gray-600 bg-white hover:bg-gray-50 cursor-pointer">Отмена</button>
+    <%= form.submit "Сохранить", class: "px-4 py-2 bg-violet-600 text-white rounded-md hover:bg-violet-700 cursor-pointer" %>
+  </div>
+<% end %>

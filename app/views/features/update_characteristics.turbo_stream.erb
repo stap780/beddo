@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "feature_#{turbo_id_for(@feature)}" do %>
+  <%= render "features/feature", feature: @feature, featureable: @featureable %>
+<% end %>

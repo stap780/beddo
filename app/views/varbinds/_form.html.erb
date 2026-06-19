@@ -1,0 +1,15 @@
+<%= form_with model: [@product, @variant, @varbind], class: "space-y-4 max-w-lg" do |form| %>
+  <% if @varbind.errors.any? %>
+    <div class="text-red-700"><%= @varbind.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <div>
+    <%= form.label :account_ref, "Аккаунт маркетплейса", class: "block text-sm mb-1" %>
+    <%= form.select :account_ref, marketplace_account_options_for_varbind(@varbind), { prompt: "Выберите аккаунт" }, class: "w-full rounded-lg border px-3 py-2" %>
+  </div>
+  <div>
+    <%= form.label :value, "ID товара на маркетплейсе", class: "block text-sm mb-1" %>
+    <%= form.text_field :value, class: "w-full rounded-lg border px-3 py-2", placeholder: "Ozon: offer_id, WB: nmId" %>
+    <p class="text-xs text-gray-500 mt-1">Ozon — артикул (offer_id). WB — «Артикул WB» (nmId).</p>
+  </div>
+  <%= form.submit class: "px-4 py-2 rounded-lg bg-violet-600 text-white cursor-pointer" %>
+<% end %>

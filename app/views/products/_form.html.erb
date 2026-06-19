@@ -1,0 +1,95 @@
+<%= form_with model: product, class: "space-y-6" do |form| %>
+  <% if product.errors.any? %>
+    <div class="rounded-lg bg-red-50 border border-red-200 p-4 text-red-800">
+      <%= product.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div class="bg-white rounded-xl border border-gray-200 p-4 space-y-4">
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-[1fr_300px]">
+      <div>
+        <%= form.label :title, "Название", class: "block text-sm font-medium mb-1" %>
+        <%= form.text_field :title, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+        <% if product.persisted? && product.canonical_key.present? %>
+          <p class="mt-1 text-xs text-gray-500">Ключ каталога: <%= product.canonical_key %></p>
+        <% end %>
+      </div>
+      <div>
+        <%= form.label :status, "Статус", class: "block text-sm font-medium mb-1" %>
+        <%= form.select :status, Product::STATUSES, {}, class: "w-full rounded-lg border border-gray-300 px-3 py-2" %>
+      </div>
+    </div>
+  </div>
+
+  <% if product.new_record? %>
+    <fieldset class="border border-gray-200 rounded-xl p-4 space-y-4 bg-white">
+      <legend class="px-2 font-medium">Первый вариант</legend>
+      <%= form.fields_for :variants, product.variants.first || product.variants.build do |variant_form| %>
+        <% frame_id = "variant_#{variant_form.index}_images" %>
+        <% field_prefix = "product[variants_attributes][#{variant_form.index}][images_attributes]" %>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2">
+            <%= render "variants/fields", form: variant_form %>
+          </div>
+
+          <div class="lg:col-span-1 bg-white rounded-lg border border-gray-200 px-4 py-4"
+               data-controller="image"
+               data-image-field-prefix-value="<%= field_prefix %>"
+               data-image-frame-id-value="<%= frame_id %>">
+            <div class="flex justify-between mb-4">
+              <h3 class="font-medium">Изображения варианта</h3>
+              <input type="file"
+                     id="<%= frame_id %>_upload"
+                     multiple="multiple"
+                     data-direct-upload-url="<%= rails_direct_uploads_url %>"
+                     data-action="change->image#uploadFile"
+                     data-image-target="filesInput"
+                     accept="image/*"
+                     class="hidden" />
+              <button type="button"
+                      class="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 text-white text-sm font-medium rounded-lg cursor-pointer transition-all duration-200 shadow-md hover:shadow-lg"
+                      data-action="click->image#triggerFileInput">
+                <span>Загрузить</span>
+              </button>
+            </div>
+
+            <%= turbo_frame_tag frame_id, class: "flex flex-wrap gap-1", data: { controller: "sortable" } %>
+          </div>
+        </div>
+      <% end %>
+    </fieldset>
+  <% else %>
+    <div class="bg-white rounded-xl border border-gray-200 p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-medium text-gray-700">Варианты</h2>
+        <%= link_to "Добавить вариант",
+            new_product_variant_path(product),
+            class: "px-3 py-1 rounded-md bg-violet-600 text-white text-sm hover:bg-violet-700",
+            data: { turbo_frame: :offcanvas, turbo_prefetch: false } %>
+      </div>
+
+      <%= turbo_frame_tag dom_id(product, :variants), class: "w-full" do %>
+        <div class="grid gap-2 py-2 border-b text-sm font-medium text-gray-600"
+             style="grid-template-columns: 50px 50px minmax(100px, 1fr) 80px 80px 160px;">
+          <div>ID</div>
+          <div>Фото</div>
+          <div>SKU</div>
+          <div>Цена</div>
+          <div>Старая</div>
+          <div></div>
+        </div>
+
+        <% product.variants.each do |variant| %>
+          <%= render "variants/variant", variant: variant, product: product %>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit class: "px-4 py-2 rounded-lg bg-violet-600 text-white hover:bg-violet-700 cursor-pointer" %>
+    <% unless product.new_record? %>
+      <%= link_to "К списку", products_path, class: "px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300" %>
+    <% end %>
+  </div>
+<% end %>

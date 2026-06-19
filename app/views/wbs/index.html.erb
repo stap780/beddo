@@ -1,0 +1,20 @@
+<div class="container mx-auto px-0">
+  <div class="bg-white shadow-md rounded-lg">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <div class="flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-gray-900">WB подключения</h1>
+        <%= turbo_frame_tag :wbs_actions do %>
+          <%= render "wbs/actions" %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="overflow-hidden">
+      <div class="px-6 py-4">
+        <%= turbo_frame_tag "wbs", class: "space-y-4" do %>
+          <%= render "wbs/list", wbs: @wbs %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

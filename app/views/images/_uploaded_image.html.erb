@@ -1,0 +1,35 @@
+<% signed_id = blob.signed_id %>
+<% input_key = blob.id %>
+<% image_url = url_for(blob) %>
+
+<div id="<%= signed_id %>"
+     class="flex flex-col border border-blue-400 rounded-md shadow-sm bg-white image-item flex-grow flex-shrink basis-[calc(33.333%-20px)]"
+     draggable="true"
+     data-image-item
+     data-action="dragstart->sortable#dragStart dragover->sortable#dragOver dragend->sortable#dragEnd">
+  <input type="hidden" name="<%= field_prefix %>[<%= input_key %>][file]" value="<%= signed_id %>">
+  <input type="hidden" name="<%= field_prefix %>[<%= input_key %>][position]" value="<%= position %>" data-sortable-target="hposition">
+  <input type="hidden" name="<%= field_prefix %>[<%= input_key %>][main]" value="<%= main ? '1' : '0' %>">
+
+  <div class="flex items-center justify-between mb-2">
+    <button type="button" class="js-sort-handle flex items-center justify-center text-blue-400 hover:text-blue-600 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-300 cursor-move" title="Перетащить">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 9h14M5 15h14" />
+      </svg>
+    </button>
+    <span class="ml-auto bg-blue-200 text-blue-800 text-xs font-semibold px-2 py-1 rounded" data-sortable-target="position">
+      <%= position %>
+    </span>
+  </div>
+
+  <div class="w-full flex items-center justify-center bg-gray-50 rounded aspect-square mb-2 overflow-hidden">
+    <%= image_tag image_url, alt: "", class: "w-full h-full object-contain rounded-md", loading: "lazy" %>
+  </div>
+
+  <div class="flex items-center justify-between mt-1 text-xs">
+    <span class="<%= main ? 'text-green-700' : 'text-gray-500' %>">
+      <%= main ? "Главное" : "Доп." %>
+    </span>
+    <a href="<%= image_url %>" target="_blank" class="text-blue-500 hover:text-blue-700" data-turbo="false">Открыть</a>
+  </div>
+</div>

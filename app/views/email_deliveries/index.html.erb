@@ -1,0 +1,19 @@
+<%= page_header "Письма" %>
+
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50"><tr><th class="px-4 py-3 text-left">Subject</th><th>Status</th><th>To</th><th>Sent</th><th></th></tr></thead>
+    <tbody>
+      <% @email_deliveries.each do |delivery| %>
+        <tr class="border-t">
+          <td class="px-4 py-3"><%= delivery.subject %></td>
+          <td><%= delivery.status %></td>
+          <td><%= delivery.recipient_email %></td>
+          <td><%= delivery.sent_at && l(delivery.sent_at, format: :short) %></td>
+          <td><%= link_to "Открыть", delivery %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<%= will_paginate @email_deliveries %>

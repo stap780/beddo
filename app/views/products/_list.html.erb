@@ -1,0 +1,10 @@
+<% if products.any? %>
+  <%= render products %>
+  <div class="pt-4">
+    <%= will_paginate products, class: "pagination" %>
+  </div>
+<% else %>
+  <div class="text-center py-8 text-gray-500">
+    <p class="mt-2 text-sm text-gray-500">Нет товаров.</p>
+  </div>
+<% end %>

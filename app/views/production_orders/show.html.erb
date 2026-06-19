@@ -1,0 +1,22 @@
+<%= page_header "Заявка ##{@production_order.id}" do %>
+  <div class="flex gap-2">
+    <% if @production_order.summary_file.attached? %>
+      <%= link_to "Сводный Excel", download_summary_production_order_path(@production_order), class: "px-3 py-2 rounded-lg bg-white border" %>
+    <% end %>
+    <% if @production_order.detail_file.attached? %>
+      <%= link_to "Детальный Excel", download_detail_production_order_path(@production_order), class: "px-3 py-2 rounded-lg bg-white border" %>
+    <% end %>
+    <%= button_to "Отправить email", send_email_production_order_path(@production_order), method: :post, class: "px-3 py-2 rounded-lg bg-violet-600 text-white" %>
+  </div>
+<% end %>
+
+<p class="mb-4">Статус: <%= @production_order.status %></p>
+
+<table class="w-full text-sm bg-white rounded-xl border">
+  <thead class="bg-gray-50"><tr><th class="px-4 py-3 text-left">Наименование</th><th>Qty</th></tr></thead>
+  <tbody>
+    <% @production_order.production_order_items.each do |item| %>
+      <tr class="border-t"><td class="px-4 py-3"><%= item.production_title %></td><td><%= item.quantity %></td></tr>
+    <% end %>
+  </tbody>
+</table>

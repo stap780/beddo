@@ -1,0 +1,52 @@
+<% featureable = local_assigns[:featureable] %>
+<% product = local_assigns[:product] || (featureable.is_a?(Variant) ? featureable.product : featureable) %>
+<% feature_turbo_id = turbo_id_for(feature) %>
+<% feature_frame_id = "feature_#{feature_turbo_id}" %>
+<% characteristic_frame_id = "characteristic_#{feature_turbo_id}" %>
+<% fields = local_assigns[:fields] %>
+
+<%= turbo_frame_tag feature_frame_id, class: "w-full block" do %>
+  <div class="grid gap-2 p-1 border-t hover:bg-gray-50 grid-cols-[minmax(140px,1fr)_minmax(140px,1fr)_60px]" id="feature_<%= feature_turbo_id %>">
+    <%= fields.collection_select :property_id,
+        Property.ordered,
+        :id,
+        :title,
+        { prompt: "Выберите параметр", selected: feature.property_id },
+        {
+          class: "w-full min-w-0 px-2 py-1 border rounded-md",
+          data: {
+            controller: "feature-property",
+            feature_property_url_value: characteristics_properties_path,
+            feature_property_frame_value: characteristic_frame_id,
+            feature_property_featureable_type_value: featureable.class.name,
+            feature_property_product_id_value: product.id,
+            feature_property_variant_id_value: (featureable.is_a?(Variant) ? featureable.id : ""),
+            action: "change->feature-property#updateCharacteristic"
+          }
+        } %>
+
+    <%= render "features/characteristic_select", feature: feature, featureable: featureable, fields: fields %>
+
+    <%= fields.hidden_field :id %>
+    <div class="flex justify-end items-center space-x-1">
+      <% if feature.property_id.present? %>
+        <%= link_to new_property_characteristic_path(feature.property),
+            data: { turbo_frame: :offcanvas },
+            class: "text-blue-600 hover:text-blue-800 inline-flex items-center" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 20 20" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5v10m5-5H5" />
+          </svg>
+        <% end %>
+      <% end %>
+      <% if feature.persisted? %>
+        <%= link_to_delete feature_destroy_path(featureable, feature), data: { turbo_method: :delete, turbo_confirm: "Удалить характеристику?" } %>
+      <% else %>
+        <button type="button"
+                class="flex items-center justify-center px-2 py-1 text-xs font-medium rounded text-red-700 bg-red-100 hover:bg-red-200 h-8"
+                onclick="this.closest('turbo-frame').remove()">
+          ×
+        </button>
+      <% end %>
+    </div>
+  </div>
+<% end %>

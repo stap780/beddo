@@ -1,0 +1,22 @@
+<%= turbo_frame_tag dom_id(variant, dom_id(varbind)), class: "p-3 mb-2" do %>
+  <div class="flex justify-between items-center gap-3">
+    <div class="text-sm text-gray-700 space-y-1">
+      <div><span class="font-medium">Аккаунт:</span> <%= marketplace_account_label(varbind) %></div>
+      <div><span class="font-medium">ID на маркетплейсе:</span> <%= varbind.value %></div>
+    </div>
+    <div class="flex gap-1 shrink-0">
+      <%= link_to edit_product_variant_varbind_path(product, variant, varbind),
+          class: "p-2 rounded-md bg-violet-100 hover:bg-violet-200",
+          title: "Изменить",
+          data: { turbo_frame: dom_id(variant, dom_id(varbind)), turbo_prefetch: false } do %>
+        <%= edit_icon %>
+      <% end %>
+      <%= link_to product_variant_varbind_path(product, variant, varbind),
+          class: "p-2 rounded-md bg-red-100 hover:bg-red-200 text-red-700",
+          title: "Удалить",
+          data: { turbo_method: :delete, turbo_confirm: "Удалить привязку?" } do %>
+        <%= delete_icon %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

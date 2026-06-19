@@ -1,0 +1,9 @@
+<%= turbo_stream.append dom_id(@featureable, "features") do %>
+  <%= fields_for "variant[features_attributes][#{turbo_id_for(@feature)}]", @feature do |fields| %>
+    <%= render "features/feature",
+        feature: @feature,
+        featureable: @featureable,
+        fields: fields,
+        product: @featureable.product %>
+  <% end %>
+<% end %>

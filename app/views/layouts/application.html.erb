@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for?(:title) ? yield(:title) : "Beddo" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="<%= Current.user ? 'bg-gray-50 h-dvh flex overflow-hidden' : 'bg-gray-50 min-h-screen' %>">
+    <% if Current.user %>
+      <%= render "shared/flash" %>
+      <div class="flex flex-1 min-w-0 min-h-0">
+        <%= render "shared/sidebar" %>
+        <main class="flex-1 p-6 overflow-y-auto">
+          <%= yield %>
+          <%= turbo_frame_tag :offcanvas %>
+        </main>
+      </div>
+    <% else %>
+      <%= yield %>
+    <% end %>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<% content_for :title, "Импорт каталога" %>
+<%= page_header "Импорт каталога" do %>
+  <%= link_to "Новый импорт", new_catalog_import_path, class: "px-4 py-2 rounded-lg bg-violet-600 text-white hover:bg-violet-700" %>
+<% end %>
+
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-4 py-3 text-left">Дата</th>
+        <th>Источник</th>
+        <th>Аккаунт</th>
+        <th>Файл</th>
+        <th>Создано</th>
+        <th>Обновлено</th>
+        <th>На проверку</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @catalog_imports.each do |import| %>
+        <tr class="border-t">
+          <td class="px-4 py-3"><%= l(import.created_at, format: :short) %></td>
+          <td><%= import.source.upcase %></td>
+          <td><%= import.account_label %></td>
+          <td class="max-w-xs truncate"><%= import.filename.presence || import.file&.filename %></td>
+          <td><%= import.created_count %></td>
+          <td><%= import.updated_count %></td>
+          <td>
+            <% if import.queued_count.positive? %>
+              <span class="text-amber-700 font-medium"><%= import.queued_count %></span>
+            <% else %>
+              <%= import.queued_count %>
+            <% end %>
+          </td>
+          <td><%= link_to "Открыть", import, class: "text-violet-700 hover:underline" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<%= will_paginate @catalog_imports %>

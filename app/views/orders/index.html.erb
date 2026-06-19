@@ -1,0 +1,41 @@
+<% content_for :title, "Заказы" %>
+<%= page_header "Заказы" do %>
+  <div class="flex gap-2">
+    <%= button_to "Синхронизировать Ozon", sync_ozon_orders_path, method: :post, class: "px-3 py-2 rounded-lg bg-violet-600 text-white" %>
+    <%= button_to "Синхронизировать WB", sync_wb_orders_path, method: :post, class: "px-3 py-2 rounded-lg bg-violet-600 text-white" %>
+  </div>
+<% end %>
+
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-4 py-3 text-left">External ID</th>
+        <th>Источник</th>
+        <th>Аккаунт</th>
+        <th>Статус</th>
+        <th>Позиции</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <% unmatched = order.order_items.count { |item| item.variant.nil? } %>
+        <tr class="border-t">
+          <td class="px-4 py-3"><%= order.external_id %></td>
+          <td><%= order.source.upcase %></td>
+          <td><%= order_source_label(order) %></td>
+          <td><%= order.status %></td>
+          <td>
+            <%= order.order_items.size %>
+            <% if unmatched.positive? %>
+              <span class="text-amber-700">(<%= unmatched %> без товара)</span>
+            <% end %>
+          </td>
+          <td><%= link_to "Открыть", order %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<%= will_paginate @orders %>

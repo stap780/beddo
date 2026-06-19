@@ -1,0 +1,20 @@
+<div class="container mx-auto px-0">
+  <div class="bg-white shadow-md rounded-lg">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <div class="flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-gray-900">MVideo подключения</h1>
+        <%= turbo_frame_tag :mvideos_actions do %>
+          <%= render "mvideos/actions" %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="overflow-hidden">
+      <div class="px-6 py-4">
+        <%= turbo_frame_tag "mvideos", class: "space-y-4" do %>
+          <%= render "mvideos/list", mvideos: @mvideos %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

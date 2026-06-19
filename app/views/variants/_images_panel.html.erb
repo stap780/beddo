@@ -1,0 +1,31 @@
+<div data-controller="variant-image"
+     data-variant-image-attach-url-value="<%= attach_product_variant_images_path(product, variant) %>"
+     data-variant-image-frame-id-value="<%= dom_id(variant, :images) %>">
+  <div class="flex justify-between items-center mb-4">
+    <p class="text-sm text-gray-600">Загрузите фото. Перетаскивайте для смены порядка.</p>
+    <input type="file"
+           id="<%= dom_id(variant, :images_upload) %>"
+           multiple="multiple"
+           data-direct-upload-url="<%= rails_direct_uploads_url %>"
+           data-action="change->variant-image#uploadFile"
+           data-variant-image-target="filesInput"
+           accept="image/*"
+           class="hidden" />
+    <button type="button"
+            class="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 text-white text-sm font-medium rounded-lg cursor-pointer transition-all duration-200 shadow-md hover:shadow-lg"
+            data-action="click->variant-image#triggerFileInput">
+      Загрузить
+    </button>
+  </div>
+
+  <%= turbo_frame_tag dom_id(variant, :images),
+      class: "flex flex-wrap gap-2",
+      data: {
+        controller: "sortable",
+        sortable_reorder_url_value: reorder_product_variant_images_path(product, variant)
+      } do %>
+    <% variant.images.each do |image| %>
+      <%= render "images/variant_image", image: image, variant: variant, product: product %>
+    <% end %>
+  <% end %>
+</div>

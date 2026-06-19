@@ -1,0 +1,43 @@
+<% content_for :title, "На проверку" %>
+<%= page_header "На проверку" do %>
+  <%= link_to "Импорт каталога", catalog_imports_path, class: "px-3 py-2 rounded-lg border" %>
+<% end %>
+
+<% if @reviews.empty? %>
+  <div class="bg-white rounded-xl border p-8 text-center text-gray-500">
+    Очередь пуста — все позиции сопоставлены.
+  </div>
+<% else %>
+  <div class="space-y-4">
+    <% @reviews.each do |review| %>
+      <div class="bg-white rounded-xl border p-4">
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm mb-4">
+          <div><span class="text-gray-500">Источник:</span> <%= review.source.upcase %></div>
+          <div><span class="text-gray-500">Аккаунт:</span> <%= review.account_name %></div>
+          <div><span class="text-gray-500">Артикул:</span> <%= review.seller_sku %></div>
+          <div><span class="text-gray-500">ID на MP:</span> <%= review.external_key %></div>
+        </div>
+        <div class="text-sm mb-4"><span class="text-gray-500">Название:</span> <%= review.title %></div>
+
+        <div class="flex flex-wrap gap-4 items-end">
+          <%= form_with url: attach_catalog_import_review_path(review), method: :post, class: "flex flex-wrap gap-2 items-end" do |form| %>
+            <%= form.label :product_id, "Привязать к товару", class: "block text-xs text-gray-500 w-full" %>
+            <%= form.collection_select :product_id, @products, :id, :title, { prompt: "Выберите товар" }, class: "rounded-lg border px-3 py-2 text-sm min-w-[280px]" %>
+            <%= form.submit "Привязать", class: "px-3 py-2 rounded-lg bg-violet-600 text-white text-sm cursor-pointer" %>
+          <% end %>
+
+          <%= form_with url: create_product_catalog_import_review_path(review), method: :post, class: "flex flex-wrap gap-2 items-end" do |form| %>
+            <%= form.label :title, "Или создать товар", class: "block text-xs text-gray-500 w-full" %>
+            <%= form.text_field :title, value: review.title, class: "rounded-lg border px-3 py-2 text-sm min-w-[280px]" %>
+            <%= form.submit "Создать", class: "px-3 py-2 rounded-lg bg-green-600 text-white text-sm cursor-pointer" %>
+          <% end %>
+
+          <%= button_to "Удалить", catalog_import_review_path(review), method: :delete,
+              form: { data: { turbo_confirm: "Удалить из очереди?" } },
+              class: "px-3 py-2 rounded-lg bg-red-100 text-red-700 text-sm" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <%= will_paginate @reviews %>
+<% end %>

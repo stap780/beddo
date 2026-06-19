@@ -1,0 +1,21 @@
+<div class="mb-2 flex items-center justify-between">
+  <legend class="text-sm font-medium text-gray-700">Характеристики</legend>
+  <%= link_to "Добавить",
+      new_product_variant_feature_path(product, variant),
+      data: { turbo_stream: true },
+      class: "px-3 py-1 rounded-md bg-blue-100 hover:bg-blue-200 text-sm text-blue-800" %>
+</div>
+
+<%= turbo_frame_tag dom_id(variant, "features") do %>
+  <div class="grid gap-2 p-2 text-sm font-medium text-gray-600 border-b" style="grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) 60px;">
+    <div>Параметр</div>
+    <div>Значение</div>
+    <div></div>
+  </div>
+
+  <% variant.features.each do |feature| %>
+    <%= form.fields_for :features, feature do |fields| %>
+      <%= render "features/feature", feature: feature, featureable: variant, fields: fields, product: product %>
+    <% end %>
+  <% end %>
+<% end %>

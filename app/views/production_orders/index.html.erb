@@ -1,0 +1,20 @@
+<%= page_header "Заявки на производство" do %>
+  <%= button_to "Сформировать заявку", production_orders_path, method: :post, class: "px-4 py-2 rounded-lg bg-violet-600 text-white" %>
+<% end %>
+
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50"><tr><th class="px-4 py-3 text-left">ID</th><th>Status</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+      <% @production_orders.each do |po| %>
+        <tr class="border-t">
+          <td class="px-4 py-3">#<%= po.id %></td>
+          <td><%= po.status %></td>
+          <td><%= l(po.created_at, format: :short) %></td>
+          <td><%= link_to "Открыть", po %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<%= will_paginate @production_orders %>

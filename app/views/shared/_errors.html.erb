@@ -1,0 +1,9 @@
+<% if object.errors.any? %>
+  <div class="rounded-lg bg-red-50 border border-red-200 p-4 text-red-800">
+    <ul class="list-disc pl-5">
+      <% object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

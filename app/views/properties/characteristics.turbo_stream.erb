@@ -1,0 +1,6 @@
+<%= turbo_stream.replace @turbo_frame_id do %>
+  <%= render "features/characteristic_select",
+      feature: @feature,
+      featureable: @featureable,
+      turbo_frame_id: @turbo_frame_id %>
+<% end %>

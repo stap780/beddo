@@ -1,0 +1,31 @@
+<% featureable = local_assigns[:featureable] || local_assigns[:product] %>
+<% featureable_type = featureable.class.name.downcase %>
+<% turbo_frame_id = local_assigns[:turbo_frame_id] || "characteristic_#{turbo_id_for(feature)}" %>
+
+<%= turbo_frame_tag turbo_frame_id do %>
+  <% if local_assigns[:fields] %>
+    <%= fields.select :characteristic_id,
+        options_for_select(
+          (feature.property_id.present? ? Characteristic.collection_for_select(feature.property_id, feature.characteristic_id, 30) : []),
+          feature.characteristic_id
+        ),
+        { prompt: "Выберите значение" },
+        {
+          class: "w-full min-w-0 px-2 py-1 border rounded-md",
+          id: "feature_#{turbo_id_for(feature)}_characteristic_id"
+        } %>
+  <% else %>
+    <%= fields_for "#{featureable_type}[features_attributes][#{turbo_id_for(feature)}]", feature do |fields| %>
+      <%= fields.select :characteristic_id,
+          options_for_select(
+            (feature.property_id.present? ? Characteristic.collection_for_select(feature.property_id, feature.characteristic_id, 30) : []),
+            feature.characteristic_id
+          ),
+          { prompt: "Выберите значение" },
+          {
+            class: "w-full min-w-0 px-2 py-1 border rounded-md",
+            id: "feature_#{turbo_id_for(feature)}_characteristic_id"
+          } %>
+    <% end %>
+  <% end %>
+<% end %>

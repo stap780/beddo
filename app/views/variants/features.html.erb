@@ -1,0 +1,9 @@
+<%= render "shared/offcanvas_inner", title: "Характеристики · вариант ##{@variant.id}", width: "48rem" do %>
+  <%= form_with model: [@product, @variant], class: "space-y-4" do |form| %>
+    <%= render "variants/features_panel", product: @product, variant: @variant, form: form %>
+    <div class="flex gap-2 pt-2 border-t">
+      <%= form.submit "Сохранить", class: "px-4 py-2 rounded-lg bg-violet-600 text-white hover:bg-violet-700 cursor-pointer" %>
+      <button type="button" class="px-4 py-2 rounded-lg border text-gray-600" data-action="click->offcanvas#close">Отмена</button>
+    </div>
+  <% end %>
+<% end %>

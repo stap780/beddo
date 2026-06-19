@@ -1,0 +1,9 @@
+<%= page_header @email_delivery.subject %>
+<dl class="text-sm space-y-2 bg-white rounded-xl border p-4">
+  <div><dt class="text-gray-500">Status</dt><dd><%= @email_delivery.status %></dd></div>
+  <div><dt class="text-gray-500">To</dt><dd><%= @email_delivery.recipient_email %></dd></div>
+  <div><dt class="text-gray-500">Mailer</dt><dd><%= @email_delivery.mailer_class %>#<%= @email_delivery.mailer_method %></dd></div>
+  <% if @email_delivery.error_message.present? %>
+    <div><dt class="text-gray-500">Error</dt><dd class="text-red-700"><%= @email_delivery.error_message %></dd></div>
+  <% end %>
+</dl>
