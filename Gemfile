@@ -24,7 +24,7 @@ gem "aws-sdk-s3", require: false
 gem "caxlsx", "~> 4.0"
 gem "caxlsx_rails"
 gem "csv"
-gem "liquid", "~> 5.0"
+gem "liquid", "~> 5.13"
 gem "mission_control-jobs"
 gem "ransack"
 gem "roo", "~> 2.10"
